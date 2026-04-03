@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGHTMARE // COMMANDER_HAWK v2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Orbitron:wght@400;700;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #0a0a0a;
+            color: #00ff9d;
+            font-family: 'VT323', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        #matrix {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+        
+        .cv-container {
+            position: relative;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 35px;
+            background: rgba(10, 10, 20, 0.96);
+            border: 5px solid #00ff9d;
+            box-shadow: 
+                0 0 25px #00ff9d,
+                0 0 55px #ff00ff,
+                0 0 100px #00ffff,
+                inset 0 0 55px rgba(0, 255, 157, 0.4);
+            border-radius: 12px;
+            animation: neon-pulse 3.5s infinite alternate;
+        }
+        
+        @keyframes neon-pulse {
+            0% { box-shadow: 0 0 25px #00ff9d, 0 0 55px #ff00ff, 0 0 100px #00ffff; }
+            100% { box-shadow: 0 0 40px #00ff9d, 0 0 75px #ff00ff, 0 0 130px #00ffff; }
+        }
+        
+        .glitch {
+            position: relative;
+            color: #00ff9d;
+            font-size: 3.4rem;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px #00ff9d, 3px 3px 0 #ff00ff, -3px -3px 0 #00ffff;
+            animation: glitch 0.9s infinite;
+        }
+        
+        @keyframes glitch {
+            0%,100% { transform: translate(0); }
+            20% { transform: translate(-4px, 4px); }
+            40% { transform: translate(-4px, -4px); }
+            60% { transform: translate(4px, 4px); }
+            80% { transform: translate(4px, -4px); }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+            border-bottom: 3px dashed #ff00ff;
+            padding-bottom: 25px;
+        }
+        
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 5px solid #00ff9d;
+            animation: typing 4s steps(50, end) forwards, blink 0.7s step-end infinite;
+            font-size: 1.95rem;
+            color: #00ffff;
+            margin-top: 10px;
+        }
+        
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from,to { border-color: transparent } 50% { border-color: #00ff9d } }
+        
+        .section {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(20, 20, 40, 0.78);
+            border: 2px solid #00ffff;
+            box-shadow: 0 0 22px #00ffff;
+            transition: all 0.4s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-10px) rotate(1.2deg);
+            box-shadow: 0 0 55px #ff00ff;
+        }
+        
+        h2 {
+            color: #ff00ff;
+            text-shadow: 0 0 12px #ff00ff;
+            margin-bottom: 18px;
+            font-size: 2.4rem;
+        }
+        
+        ul { list-style: none; }
+        li {
+            margin: 15px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 1.4rem;
+        }
+        li:before {
+            content: ">>";
+            color: #00ffff;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        #particles {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .scanline {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: linear-gradient(transparent, rgba(0,255,157,0.9), transparent);
+            animation: scanline-move 5.5s linear infinite;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.45;
+        }
+        
+        @keyframes scanline-move {
+            0% { transform: translateY(-150px); }
+            100% { transform: translateY(2200px); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #666;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <canvas id="particles"></canvas>
+    <div class="scanline"></div>
+    
+    <div class="cv-container">
+        <header>
+            <h1 class="glitch">NIGHTMARE // COMMANDER_HAWK</h1>
+            <p class="typing">Gray Hat Hacker • Myanmar 🇲🇲 • 35K+ Subs Channel Owner</p>
+            <p style="color:#ff00ff; margin-top:15px; font-size:1.5rem;">17 y/o • Grade 12 • High School Student</p>
+        </header>
+        
+        <div class="section">
+            <h2>► BASIC INFO</h2>
+            <ul>
+                <li>Name: Moe Wai Yan Kyaw</li>
+                <li>Age: 17</li>
+                <li>Country: MYANMAR 🇲🇲</li>
+                <li>Occupation: High School Student (Grade 12)</li>
+                <li>Location: Hidden for security reasons</li>
+                <li>Status: Just Still Learning News 📌</li>
+                <li>Tag: #Gray_Hat Myanmar</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>► HOBBIES & SKILLS</h2>
+            <ul>
+                <li>Computer Programming / Python Scripting</li>
+                <li>Python Editing • Coding • Cheats File Developing</li>
+                <li>Application Developing • Various Website Developing</li>
+                <li>Telegram Channel Owner: 35,000+ Subscribers</li>
+                <li>Daily sharing of fresh hacking methods & exploits</li>
+                <li>Building custom tools, scripts & underground apps</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>► TELEGRAM NETWORK</h2>
+            <ul>
+                <li>Main Handle: NightMare / COMMANDER_HAWK</li>
+                <li>Official Channel: <a href="https://t.me/Myid_AllHacking_Methods" target="_blank" style="color:#00ffff; text-decoration:underline;">https://t.me/Myid_AllHacking_Methods</a> (35K+ members)</li>
+                <li>Facebook: Moe Wai Yan Kyaw</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>► CURRENT OPERATIONS 2026</h2>
+            <ul>
+                <li>Running one of Myanmar's biggest hacking methods channels</li>
+                <li>Developing cheats, scripts, and custom hacking tools</li>
+                <li>Creating web apps and applications for underground use</li>
+                <li>Gray Hat activities focused on learning & community sharing</li>
+                <li>Constantly updating with latest methods & exploits</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>「 MHM Development-Department• Built for @M69431 proxy • No Limits 」</p>
+            <p style="color:#ff00ff;">This CV is self-destruct coded •</p>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix Rain Background
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = "01アイウエオ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZハッカーNIGHTMARE";
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10,10,20,0.06)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00ff9d';
+            ctx.font = `${fontSize}px monospace`;
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+        
+        // Particle Network
+        const pCanvas = document.getElementById('particles');
+        const pCtx = pCanvas.getContext('2d');
+        pCanvas.width = window.innerWidth;
+        pCanvas.height = window.innerHeight;
+        
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * pCanvas.width;
+                this.y = Math.random() * pCanvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.speedY = Math.random() * 0.8 - 0.4;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > pCanvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > pCanvas.height) this.speedY *= -1;
+            }
+            draw() {
+                pCtx.fillStyle = '#00ffff';
+                pCtx.beginPath();
+                pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                pCtx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 140; i++) particles.push(new Particle());
+        }
+        
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if (dist < 130) {
+                        pCtx.strokeStyle = `rgba(0,255,255,${1 - dist/130})`;
+                        pCtx.lineWidth = 1;
+                        pCtx.beginPath();
+                        pCtx.moveTo(particles[a].x, particles[a].y);
+                        pCtx.lineTo(particles[b].x, particles[b].y);
+                        pCtx.stroke();
+                    }
+                }
+            }
+        }
+        
+        function animateParticles() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth; 
+            canvas.height = window.innerHeight;
+            pCanvas.width = window.innerWidth; 
+            pCanvas.height = window.innerHeight;
+        });
+        
+        initParticles();
+        animateParticles();
+        
+        // Self-destruct simulation
+        setTimeout(() => {
+            document.querySelector('.cv-container').style.filter = 'hue-rotate(90deg) brightness(0.65)';
+        }, 60000);
+    </script>
+</body>
+</html>
